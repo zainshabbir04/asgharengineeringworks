@@ -35,12 +35,18 @@ const leaders = [
     role: 'Proprietor',
     image: company.proprietorImage,
     icon: Users,
+    summary:
+      'Founded Asghar Engineering Works in 2009, leading workshop craftsmanship, precision standards, and long-term industrial partnerships.',
+    tag: 'Founder & Precision Manufacturing',
   },
   {
     name: company.managingDirector,
     role: 'Managing Director',
     image: company.managingDirectorImage,
     icon: Building2,
+    summary:
+      'Oversees production planning, quality inspection, and direct client coordination for reliable, on-time component delivery.',
+    tag: 'Operations & Client Coordination',
   },
 ];
 
@@ -169,7 +175,7 @@ export default function About() {
             </SectionTitle>
           </ScrollReveal>
 
-          <div className="mx-auto mt-10 grid max-w-3xl gap-6 sm:grid-cols-2">
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {leaders.map((leader, index) => {
               const Icon = leader.icon;
               return (
@@ -177,24 +183,40 @@ export default function About() {
                   as="article"
                   key={leader.name}
                   delay={index * 100}
-                  className="layout-card group overflow-hidden rounded-xl"
+                  className="layout-card group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-6"
                 >
-                  <div className="h-1.5 w-full bg-gradient-to-r from-[var(--brand-strong)] via-[var(--brand)] to-[var(--amber)]" />
-                  <div className="aspect-[4/5] w-full overflow-hidden border-b border-slate-200 bg-white">
-                    <img
-                      src={leader.image}
-                      alt={`${leader.name} — ${leader.role}`}
-                      className="h-full w-full object-cover object-top brightness-105 contrast-105 transition duration-500 group-hover:scale-[1.03]"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div className="p-5 text-center">
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--brand-strong)]">
-                      <Icon size={14} aria-hidden="true" />
-                      {leader.role}
-                    </span>
-                    <h3 className="mt-3 font-display text-2xl font-bold text-slate-950">{leader.name}</h3>
+                  <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-[var(--brand-strong)] via-[var(--brand)] to-[var(--amber)]" />
+                  <div className="flex flex-col items-center gap-6 pl-2 sm:flex-row sm:items-stretch">
+                    <div className="w-40 shrink-0 sm:w-44">
+                      <div className="aspect-[4/5] overflow-hidden rounded-xl border-2 border-slate-200 bg-white shadow-md ring-4 ring-blue-50">
+                        <img
+                          src={leader.image}
+                          alt={`${leader.name} — ${leader.role}`}
+                          className="h-full w-full object-cover object-top brightness-105 contrast-105 transition duration-500 group-hover:scale-[1.04]"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-1 flex-col justify-between text-center sm:text-left">
+                      <div>
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#07172c] px-3 py-1 font-display text-xs font-bold uppercase tracking-wider text-[#f0c46a]">
+                          <Icon size={14} aria-hidden="true" />
+                          {leader.role}
+                        </span>
+                        <h3 className="mt-3 font-display text-2xl font-bold leading-tight text-slate-950 sm:text-3xl">
+                          {leader.name}
+                        </h3>
+                        <p className="mt-3 text-sm leading-6 text-slate-600">{leader.summary}</p>
+                      </div>
+
+                      <div className="mt-5 border-t border-slate-100 pt-3">
+                        <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--brand)]">
+                          {leader.tag}
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </ScrollReveal>
               );
