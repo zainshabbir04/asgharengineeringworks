@@ -82,17 +82,61 @@ export default function About() {
                 <Target size={28} className="text-amber-600" aria-hidden="true" />
                 <h3 className="mt-4 text-2xl font-black text-slate-950">Mission</h3>
                 <p className="mt-3 leading-7 text-slate-600">
-                  Deliver dependable engineering components with clear communication, practical production support, and
-                  consistent attention to finishing and fitment.
+                  Our mission is to manufacture and deliver precision-engineered metal components that meet exact
+                  dimensional, material, and operational requirements for industrial and automotive customers across
+                  Pakistan. Since our founding in {company.foundedYear}, we have remained committed to practical CNC
+                  machining, accurate sample matching, and disciplined workshop execution on every batch—whether a single
+                  custom replacement part or a recurring production run.
                 </p>
+                <p className="mt-3 leading-7 text-slate-600">
+                  We believe great manufacturing depends on clear technical communication just as much as accurate
+                  tooling. From reviewing customer drawings and confirming tolerances to final surface finishing and
+                  timely dispatch, our team works closely with buyers to keep every order reliable, transparent, and
+                  ready for assembly.
+                </p>
+                <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm font-semibold text-slate-700">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 size={16} className="shrink-0 text-amber-600" aria-hidden="true" />
+                    Consistent dimensional accuracy from drawings and physical samples
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 size={16} className="shrink-0 text-amber-600" aria-hidden="true" />
+                    Strict material, edge, and surface finish inspection before delivery
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 size={16} className="shrink-0 text-amber-600" aria-hidden="true" />
+                    Direct workshop support for fast, straightforward quote discussions
+                  </li>
+                </ul>
               </article>
               <article className="layout-card rounded-lg p-6">
                 <Target size={28} className="text-teal-700" aria-hidden="true" />
                 <h3 className="mt-4 text-2xl font-black text-slate-950">Vision</h3>
                 <p className="mt-3 leading-7 text-slate-600">
-                  Build a trusted manufacturing presence where customers can review capabilities, browse products, and
-                  start serious engineering conversations quickly.
+                  Our vision is to strengthen Asghar Engineering Works as one of Pakistan&apos;s most trusted precision
+                  component manufacturers—recognized by OEMs, industrial plants, and engineering procurement teams for
+                  uncompromising workmanship, repeatable quality, and long-term dependability.
                 </p>
+                <p className="mt-3 leading-7 text-slate-600">
+                  Operating from {company.address}, we aim to continuously refine our machining capabilities, expand our
+                  product portfolio, and provide an accessible corporate presence where industrial buyers can review our
+                  standards, inspect technical specifications, and build lasting manufacturing partnerships with
+                  confidence.
+                </p>
+                <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm font-semibold text-slate-700">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 size={16} className="shrink-0 text-teal-700" aria-hidden="true" />
+                    Becoming the preferred local partner for precision CNC &amp; turned parts
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 size={16} className="shrink-0 text-teal-700" aria-hidden="true" />
+                    Driving continuous improvement in tooling, inspection, and turnaround
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 size={16} className="shrink-0 text-teal-700" aria-hidden="true" />
+                    Building enduring client relationships anchored in trust and performance
+                  </li>
+                </ul>
               </article>
             </div>
           </ScrollReveal>
