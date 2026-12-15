@@ -1,4 +1,4 @@
-import { Building2, Calendar, CheckCircle2, Target, Users } from 'lucide-react';
+import { Award, Building2, Calendar, CheckCircle2, Compass, Eye, Factory, MapPin, ShieldCheck, Users } from 'lucide-react';
 import CTA from '../components/CTA.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import PageMeta from '../components/PageMeta.jsx';
@@ -6,156 +6,236 @@ import ScrollReveal from '../components/ScrollReveal.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import { company } from '../data/company.js';
 
-const values = ['Quality', 'Reliability', 'Precision', 'Customer satisfaction'];
+const values = [
+  {
+    icon: ShieldCheck,
+    title: 'Quality',
+    copy: 'Careful inspection of material, edges, and surface finish on every part.',
+  },
+  {
+    icon: Award,
+    title: 'Reliability',
+    copy: 'Consistent execution and dependable turnaround for repeat industrial orders.',
+  },
+  {
+    icon: Compass,
+    title: 'Precision',
+    copy: 'Accurate CNC machining guided by customer drawings and physical samples.',
+  },
+  {
+    icon: CheckCircle2,
+    title: 'Customer Satisfaction',
+    copy: 'Clear, direct communication from inquiry through final delivery.',
+  },
+];
+
+const leaders = [
+  {
+    name: company.proprietor,
+    role: 'Proprietor',
+    image: company.proprietorImage,
+    icon: Users,
+  },
+  {
+    name: company.managingDirector,
+    role: 'Managing Director',
+    image: company.managingDirectorImage,
+    icon: Building2,
+  },
+];
 
 export default function About() {
   return (
     <>
       <PageMeta
         title="About"
-        description="Company profile, management details, mission, vision, and values for Asghar Engineering Works."
+        description={`Company profile, leadership, mission, vision, and values for ${company.name} — founded in ${company.foundedYear}.`}
       />
-      <PageHeader eyebrow="About Us" title="Professional engineering profile for customer trust.">
-        Asghar Engineering Works serves industrial and engineering customers through precision-focused component work and
-        direct inquiry support.
+      <PageHeader eyebrow="About Us" title="Professional engineering profile built on trust.">
+        {company.name} serves industrial and engineering customers with precision-machined components, dependable
+        finishing, and direct inquiry support.
       </PageHeader>
 
-      <section className="page-band blueprint-section">
+      {/* Company Overview & Founded Year */}
+      <section className="page-band-tight bg-white">
         <div className="container-shell">
-          <ScrollReveal className="split-layout lg:items-start">
+          <ScrollReveal className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-              <SectionTitle eyebrow="Company" title={company.name}>
-                The business focuses on practical machining support, clear customer communication, and dependable
-                component finishing for industrial requirements.
+              <SectionTitle eyebrow="Company Profile" title={company.name}>
+                Established in {company.foundedYear}, {company.name} focuses on practical CNC machining, sample
+                matching, and dependable component finishing for industrial and automotive buyers across Pakistan.
               </SectionTitle>
-              <div className="layout-card mt-6 flex items-center gap-4 rounded-lg px-5 py-4">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-blue-50 text-teal-700">
-                  <Calendar size={24} aria-hidden="true" />
-                </div>
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Founded Year</p>
-                  <p className="font-display text-2xl font-bold leading-tight text-slate-950">{company.foundedYear}</p>
-                </div>
-              </div>
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <article className="layout-card overflow-hidden rounded-lg">
-                  <div className="aspect-[4/5] w-full overflow-hidden border-b border-slate-200 bg-white">
-                    <img
-                      src={company.proprietorImage}
-                      alt={`${company.proprietor} — Proprietor`}
-                      className="h-full w-full object-cover object-top brightness-105 contrast-105"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <div className="flex items-center gap-2 text-teal-700">
-                      <Users size={20} aria-hidden="true" />
-                      <p className="text-sm font-bold text-slate-500">Proprietor</p>
-                    </div>
-                    <h3 className="mt-1 text-xl font-black text-slate-950">{company.proprietor}</h3>
-                  </div>
-                </article>
-                <article className="layout-card overflow-hidden rounded-lg">
-                  <div className="aspect-[4/5] w-full overflow-hidden border-b border-slate-200 bg-white">
-                    <img
-                      src={company.managingDirectorImage}
-                      alt={`${company.managingDirector} — Managing Director`}
-                      className="h-full w-full object-cover object-top brightness-105 contrast-105"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <div className="flex items-center gap-2 text-teal-700">
-                      <Building2 size={20} aria-hidden="true" />
-                      <p className="text-sm font-bold text-slate-500">Managing Director</p>
-                    </div>
-                    <h3 className="mt-1 text-xl font-black text-slate-950">{company.managingDirector}</h3>
-                  </div>
-                </article>
-              </div>
             </div>
 
-            <div className="animated-rail grid gap-5">
-              <article className="layout-card rounded-lg p-6">
-                <Target size={28} className="text-amber-600" aria-hidden="true" />
-                <h3 className="mt-4 text-2xl font-black text-slate-950">Mission</h3>
-                <p className="mt-3 leading-7 text-slate-600">
-                  Our mission is to manufacture and deliver precision-engineered metal components that meet exact
-                  dimensional, material, and operational requirements for industrial and automotive customers across
-                  Pakistan. Since our founding in {company.foundedYear}, we have remained committed to practical CNC
-                  machining, accurate sample matching, and disciplined workshop execution on every batch—whether a single
-                  custom replacement part or a recurring production run.
-                </p>
-                <p className="mt-3 leading-7 text-slate-600">
-                  We believe great manufacturing depends on clear technical communication just as much as accurate
-                  tooling. From reviewing customer drawings and confirming tolerances to final surface finishing and
-                  timely dispatch, our team works closely with buyers to keep every order reliable, transparent, and
-                  ready for assembly.
-                </p>
-                <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm font-semibold text-slate-700">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={16} className="shrink-0 text-amber-600" aria-hidden="true" />
-                    Consistent dimensional accuracy from drawings and physical samples
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={16} className="shrink-0 text-amber-600" aria-hidden="true" />
-                    Strict material, edge, and surface finish inspection before delivery
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={16} className="shrink-0 text-amber-600" aria-hidden="true" />
-                    Direct workshop support for fast, straightforward quote discussions
-                  </li>
-                </ul>
-              </article>
-              <article className="layout-card rounded-lg p-6">
-                <Target size={28} className="text-teal-700" aria-hidden="true" />
-                <h3 className="mt-4 text-2xl font-black text-slate-950">Vision</h3>
-                <p className="mt-3 leading-7 text-slate-600">
-                  Our vision is to strengthen Asghar Engineering Works as one of Pakistan&apos;s most trusted precision
-                  component manufacturers—recognized by OEMs, industrial plants, and engineering procurement teams for
-                  uncompromising workmanship, repeatable quality, and long-term dependability.
-                </p>
-                <p className="mt-3 leading-7 text-slate-600">
-                  Operating from {company.address}, we aim to continuously refine our machining capabilities, expand our
-                  product portfolio, and provide an accessible corporate presence where industrial buyers can review our
-                  standards, inspect technical specifications, and build lasting manufacturing partnerships with
-                  confidence.
-                </p>
-                <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm font-semibold text-slate-700">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={16} className="shrink-0 text-teal-700" aria-hidden="true" />
-                    Becoming the preferred local partner for precision CNC &amp; turned parts
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={16} className="shrink-0 text-teal-700" aria-hidden="true" />
-                    Driving continuous improvement in tooling, inspection, and turnaround
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={16} className="shrink-0 text-teal-700" aria-hidden="true" />
-                    Building enduring client relationships anchored in trust and performance
-                  </li>
-                </ul>
-              </article>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-[#07172c] p-6 text-white shadow-lg sm:col-span-2">
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <p className="font-display text-xs font-bold uppercase tracking-widest text-[#f0c46a]">
+                      Founded Year
+                    </p>
+                    <p className="mt-1 font-display text-5xl font-bold leading-none text-white">
+                      {company.foundedYear}
+                    </p>
+                    <p className="mt-2 text-sm text-slate-300">
+                      Delivering precision-machined engineering components since {company.foundedYear}.
+                    </p>
+                  </div>
+                  <div className="grid h-14 w-14 shrink-0 place-items-center rounded-lg border border-[#f0c46a]/35 bg-[#f0c46a]/15 text-[#f0c46a]">
+                    <Calendar size={28} aria-hidden="true" />
+                  </div>
+                </div>
+              </div>
+
+              <div className="layout-card flex items-center gap-3 rounded-xl p-4">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-blue-50 text-teal-700">
+                  <MapPin size={20} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Location</p>
+                  <p className="truncate text-sm font-black text-slate-950">{company.address}</p>
+                </div>
+              </div>
+
+              <div className="layout-card flex items-center gap-3 rounded-xl p-4">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-blue-50 text-teal-700">
+                  <Factory size={20} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Specialty</p>
+                  <p className="truncate text-sm font-black text-slate-950">Precision CNC Parts</p>
+                </div>
+              </div>
             </div>
           </ScrollReveal>
         </div>
       </section>
 
-      <section className="page-band-tight bg-white">
+      {/* Leadership Section */}
+      <section className="page-band blueprint-section">
         <div className="container-shell">
-          <SectionTitle eyebrow="Business Values" title="Practical standards customers can recognize." align="center">
-            Our work stays focused on what matters for manufacturing buyers: reliable fit, clear communication, and
-            consistent finishing.
-          </SectionTitle>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map((value) => (
-              <div className="layout-card rounded-lg p-5 text-center" key={value}>
-                <CheckCircle2 className="mx-auto text-teal-700" size={28} aria-hidden="true" />
-                <p className="mt-4 text-lg font-black text-slate-950">{value}</p>
+          <ScrollReveal>
+            <SectionTitle eyebrow="Management" title="Leadership behind Asghar Engineering Works." align="center">
+              Hands-on leadership dedicated to dimensional accuracy, clean finishing, and direct client communication.
+            </SectionTitle>
+          </ScrollReveal>
+
+          <div className="mx-auto mt-10 grid max-w-3xl gap-6 sm:grid-cols-2">
+            {leaders.map((leader, index) => {
+              const Icon = leader.icon;
+              return (
+                <ScrollReveal
+                  as="article"
+                  key={leader.name}
+                  delay={index * 100}
+                  className="layout-card group overflow-hidden rounded-xl"
+                >
+                  <div className="h-1.5 w-full bg-gradient-to-r from-[var(--brand-strong)] via-[var(--brand)] to-[var(--amber)]" />
+                  <div className="aspect-[4/5] w-full overflow-hidden border-b border-slate-200 bg-white">
+                    <img
+                      src={leader.image}
+                      alt={`${leader.name} — ${leader.role}`}
+                      className="h-full w-full object-cover object-top brightness-105 contrast-105 transition duration-500 group-hover:scale-[1.03]"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div className="p-5 text-center">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--brand-strong)]">
+                      <Icon size={14} aria-hidden="true" />
+                      {leader.role}
+                    </span>
+                    <h3 className="mt-3 font-display text-2xl font-bold text-slate-950">{leader.name}</h3>
+                  </div>
+                </ScrollReveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Mission & Vision Section */}
+      <section className="page-band bg-white">
+        <div className="container-shell">
+          <ScrollReveal>
+            <SectionTitle eyebrow="Our Direction" title="Mission & Vision" align="center">
+              Focused standards that guide every custom machining order and customer relationship.
+            </SectionTitle>
+          </ScrollReveal>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <ScrollReveal as="article" className="layout-card rounded-xl p-6 md:p-7">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+                <Compass size={26} aria-hidden="true" />
               </div>
-            ))}
+              <h3 className="mt-4 font-display text-2xl font-bold text-slate-950">Mission</h3>
+              <p className="mt-3 leading-7 text-slate-600">
+                Manufacture dependable precision-machined components that meet exact drawing and sample specifications,
+                backed by disciplined finishing checks, clear technical communication, and reliable delivery.
+              </p>
+              <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm font-semibold text-slate-700">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 size={16} className="shrink-0 text-amber-600" aria-hidden="true" />
+                  Accurate fitment from drawings and samples
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 size={16} className="shrink-0 text-amber-600" aria-hidden="true" />
+                  Direct, transparent workshop communication
+                </li>
+              </ul>
+            </ScrollReveal>
+
+            <ScrollReveal as="article" delay={100} className="layout-card rounded-xl p-6 md:p-7">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50 text-teal-700">
+                <Eye size={26} aria-hidden="true" />
+              </div>
+              <h3 className="mt-4 font-display text-2xl font-bold text-slate-950">Vision</h3>
+              <p className="mt-3 leading-7 text-slate-600">
+                Grow as a trusted precision engineering partner in Pakistan—recognized by industrial and automotive
+                buyers for consistent workmanship, repeatable quality, and lasting business relationships.
+              </p>
+              <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm font-semibold text-slate-700">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 size={16} className="shrink-0 text-teal-700" aria-hidden="true" />
+                  Continuous improvement in CNC machining &amp; inspection
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 size={16} className="shrink-0 text-teal-700" aria-hidden="true" />
+                  Long-term partnerships built on trust and performance
+                </li>
+              </ul>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Core Values Section */}
+      <section className="page-band-tight blueprint-section">
+        <div className="container-shell">
+          <ScrollReveal>
+            <SectionTitle eyebrow="Business Values" title="Practical standards customers can recognize." align="center">
+              Our work stays focused on what matters for manufacturing buyers: reliable fit, clear communication, and
+              consistent finishing.
+            </SectionTitle>
+          </ScrollReveal>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <ScrollReveal
+                  as="article"
+                  key={item.title}
+                  delay={index * 70}
+                  className="layout-card rounded-xl p-5"
+                >
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-blue-50 text-teal-700">
+                    <Icon size={22} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 font-display text-xl font-bold text-slate-950">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{item.copy}</p>
+                </ScrollReveal>
+              );
+            })}
           </div>
         </div>
       </section>
