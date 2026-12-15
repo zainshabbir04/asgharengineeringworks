@@ -29,15 +29,41 @@ export default function About() {
                 component finishing for industrial requirements.
               </SectionTitle>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <article className="layout-card rounded-lg p-5">
-                  <Users size={27} className="text-teal-700" aria-hidden="true" />
-                  <p className="mt-4 text-sm font-bold text-slate-500">Proprietor</p>
-                  <h3 className="mt-1 text-xl font-black text-slate-950">{company.proprietor}</h3>
+                <article className="layout-card overflow-hidden rounded-lg">
+                  <div className="aspect-[4/5] w-full overflow-hidden border-b border-slate-200 bg-white">
+                    <img
+                      src={company.proprietorImage}
+                      alt={`${company.proprietor} — Proprietor`}
+                      className="h-full w-full object-cover object-top brightness-105 contrast-105"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <div className="flex items-center gap-2 text-teal-700">
+                      <Users size={20} aria-hidden="true" />
+                      <p className="text-sm font-bold text-slate-500">Proprietor</p>
+                    </div>
+                    <h3 className="mt-1 text-xl font-black text-slate-950">{company.proprietor}</h3>
+                  </div>
                 </article>
-                <article className="layout-card rounded-lg p-5">
-                  <Building2 size={27} className="text-teal-700" aria-hidden="true" />
-                  <p className="mt-4 text-sm font-bold text-slate-500">Managing Director</p>
-                  <h3 className="mt-1 text-xl font-black text-slate-950">{company.managingDirector}</h3>
+                <article className="layout-card overflow-hidden rounded-lg">
+                  <div className="aspect-[4/5] w-full overflow-hidden border-b border-slate-200 bg-white">
+                    <img
+                      src={company.managingDirectorImage}
+                      alt={`${company.managingDirector} — Managing Director`}
+                      className="h-full w-full object-cover object-top brightness-105 contrast-105"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <div className="flex items-center gap-2 text-teal-700">
+                      <Building2 size={20} aria-hidden="true" />
+                      <p className="text-sm font-bold text-slate-500">Managing Director</p>
+                    </div>
+                    <h3 className="mt-1 text-xl font-black text-slate-950">{company.managingDirector}</h3>
+                  </div>
                 </article>
               </div>
             </div>
