@@ -1,5 +1,5 @@
 {
-  "name": "asghar-engineering-works",
+  "name": "asgharengineeringworks",
   "compatibility_date": "2025-04-01",
   "build": {
     "command": "npm run build"
