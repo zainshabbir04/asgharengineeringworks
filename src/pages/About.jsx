@@ -111,51 +111,8 @@ export default function About() {
         </div>
       </section>
 
-      {/* Leadership Section */}
-      <section className="page-band blueprint-section">
-        <div className="container-shell">
-          <ScrollReveal>
-            <SectionTitle eyebrow="Management" title="Leadership behind Asghar Engineering Works." align="center">
-              Hands-on leadership dedicated to dimensional accuracy, clean finishing, and direct client communication.
-            </SectionTitle>
-          </ScrollReveal>
-
-          <div className="mx-auto mt-10 grid max-w-3xl gap-6 sm:grid-cols-2">
-            {leaders.map((leader, index) => {
-              const Icon = leader.icon;
-              return (
-                <ScrollReveal
-                  as="article"
-                  key={leader.name}
-                  delay={index * 100}
-                  className="layout-card group overflow-hidden rounded-xl"
-                >
-                  <div className="h-1.5 w-full bg-gradient-to-r from-[var(--brand-strong)] via-[var(--brand)] to-[var(--amber)]" />
-                  <div className="aspect-[4/5] w-full overflow-hidden border-b border-slate-200 bg-white">
-                    <img
-                      src={leader.image}
-                      alt={`${leader.name} — ${leader.role}`}
-                      className="h-full w-full object-cover object-top brightness-105 contrast-105 transition duration-500 group-hover:scale-[1.03]"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div className="p-5 text-center">
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--brand-strong)]">
-                      <Icon size={14} aria-hidden="true" />
-                      {leader.role}
-                    </span>
-                    <h3 className="mt-3 font-display text-2xl font-bold text-slate-950">{leader.name}</h3>
-                  </div>
-                </ScrollReveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* Mission & Vision Section */}
-      <section className="page-band bg-white">
+      <section className="page-band blueprint-section">
         <div className="container-shell">
           <ScrollReveal>
             <SectionTitle eyebrow="Our Direction" title="Mission & Vision" align="center">
@@ -205,6 +162,49 @@ export default function About() {
                 </li>
               </ul>
             </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Leadership Section */}
+      <section className="page-band bg-white">
+        <div className="container-shell">
+          <ScrollReveal>
+            <SectionTitle eyebrow="Management" title="Leadership behind Asghar Engineering Works." align="center">
+              Hands-on leadership dedicated to dimensional accuracy, clean finishing, and direct client communication.
+            </SectionTitle>
+          </ScrollReveal>
+
+          <div className="mx-auto mt-10 grid max-w-3xl gap-6 sm:grid-cols-2">
+            {leaders.map((leader, index) => {
+              const Icon = leader.icon;
+              return (
+                <ScrollReveal
+                  as="article"
+                  key={leader.name}
+                  delay={index * 100}
+                  className="layout-card group overflow-hidden rounded-xl"
+                >
+                  <div className="h-1.5 w-full bg-gradient-to-r from-[var(--brand-strong)] via-[var(--brand)] to-[var(--amber)]" />
+                  <div className="aspect-[4/5] w-full overflow-hidden border-b border-slate-200 bg-white">
+                    <img
+                      src={leader.image}
+                      alt={`${leader.name} — ${leader.role}`}
+                      className="h-full w-full object-cover object-top brightness-105 contrast-105 transition duration-500 group-hover:scale-[1.03]"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div className="p-5 text-center">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--brand-strong)]">
+                      <Icon size={14} aria-hidden="true" />
+                      {leader.role}
+                    </span>
+                    <h3 className="mt-3 font-display text-2xl font-bold text-slate-950">{leader.name}</h3>
+                  </div>
+                </ScrollReveal>
+              );
+            })}
           </div>
         </div>
       </section>
