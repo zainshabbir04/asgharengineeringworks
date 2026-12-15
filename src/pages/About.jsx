@@ -93,7 +93,7 @@ export default function About() {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Location</p>
-                  <p className="truncate text-sm font-black text-slate-950">{company.address}</p>
+                  <p className="text-sm font-black leading-snug text-slate-950">{company.address}</p>
                 </div>
               </div>
 
@@ -112,15 +112,9 @@ export default function About() {
       </section>
 
       {/* Mission & Vision Section */}
-      <section className="page-band blueprint-section">
+      <section className="page-band-tight blueprint-section">
         <div className="container-shell">
-          <ScrollReveal>
-            <SectionTitle eyebrow="Our Direction" title="Mission & Vision" align="center">
-              Focused standards that guide every custom machining order and customer relationship.
-            </SectionTitle>
-          </ScrollReveal>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2">
             <ScrollReveal as="article" className="layout-card rounded-xl p-6 md:p-7">
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
                 <Compass size={26} aria-hidden="true" />
