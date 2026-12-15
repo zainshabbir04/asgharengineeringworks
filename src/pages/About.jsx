@@ -185,7 +185,7 @@ export default function About() {
                   delay={index * 100}
                   className="layout-card group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-6"
                 >
-                  <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-[var(--brand-strong)] via-[var(--brand)] to-[var(--amber)]" />
+                  <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-[var(--brand-strong)] via-[var(--brand)] to-sky-400" />
                   <div className="flex flex-col items-center gap-6 pl-2 sm:flex-row sm:items-stretch">
                     <div className="w-40 shrink-0 sm:w-44">
                       <div className="aspect-[4/5] overflow-hidden rounded-xl border-2 border-slate-200 bg-white shadow-md ring-4 ring-blue-50">
@@ -201,7 +201,7 @@ export default function About() {
 
                     <div className="flex flex-1 flex-col justify-between text-center sm:text-left">
                       <div>
-                        <span className="inline-flex items-center gap-1.5 rounded-md bg-[#07172c] px-3 py-1 font-display text-xs font-bold uppercase tracking-wider text-[#f0c46a]">
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-gradient-to-r from-[var(--brand)] to-[var(--brand-strong)] px-3 py-1 font-display text-xs font-bold uppercase tracking-wider text-white shadow-sm">
                           <Icon size={14} aria-hidden="true" />
                           {leader.role}
                         </span>
