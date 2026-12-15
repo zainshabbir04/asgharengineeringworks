@@ -1,5 +1,6 @@
 import { Search, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import PageHeader from '../components/PageHeader.jsx';
 import PageMeta from '../components/PageMeta.jsx';
 import ProductCard from '../components/ProductCard.jsx';
@@ -7,10 +8,27 @@ import ScrollReveal from '../components/ScrollReveal.jsx';
 import { products } from '../data/products.js';
 
 export default function Products() {
-  const [query, setQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlQuery = searchParams.get('q') || '';
+  const urlCategory = searchParams.get('category') || 'All';
+
+  const [query, setQuery] = useState(urlQuery);
+  const [selectedCategory, setSelectedCategory] = useState(urlCategory);
 
   const categories = useMemo(() => ['All', ...new Set(products.map((product) => product.category))], []);
+
+  useEffect(() => {
+    setQuery(urlQuery);
+    setSelectedCategory(categories.includes(urlCategory) ? urlCategory : 'All');
+  }, [urlQuery, urlCategory, categories]);
+
+  const resetFilters = () => {
+    setQuery('');
+    setSelectedCategory('All');
+    if (searchParams.toString()) {
+      setSearchParams({}, { replace: true });
+    }
+  };
 
   const filteredProducts = useMemo(() => {
     const value = query.trim().toLowerCase();
@@ -87,10 +105,7 @@ export default function Products() {
                   {hasActiveFilters ? (
                     <button
                       type="button"
-                      onClick={() => {
-                        setQuery('');
-                        setSelectedCategory('All');
-                      }}
+                      onClick={resetFilters}
                       className="text-xs font-extrabold text-[var(--brand)] hover:underline"
                     >
                       Reset
@@ -132,10 +147,7 @@ export default function Products() {
                   <p className="text-lg font-bold text-slate-950">No products match that search.</p>
                   <button
                     type="button"
-                    onClick={() => {
-                      setQuery('');
-                      setSelectedCategory('All');
-                    }}
+                    onClick={resetFilters}
                     className="btn-quiet mt-4"
                   >
                     Reset Filters

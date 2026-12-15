@@ -5,9 +5,9 @@ import CompanyLogo from './CompanyLogo.jsx';
 import WhatsAppLogo from './WhatsAppLogo.jsx';
 
 const capabilityLinks = [
-  { label: 'CNC Turning & Boring', to: '/products' },
-  { label: 'Threaded Components', to: '/products' },
-  { label: 'Machined Port Blocks', to: '/products' },
+  { label: 'CNC Turning & Boring', to: '/products?q=bore' },
+  { label: 'Threaded Components', to: '/products?q=thread' },
+  { label: 'Machined Port Blocks', to: '/products?q=block' },
   { label: 'Sample & Drawing Fitment', to: '/contact' },
   { label: 'Quality & Inspection', to: '/quality' },
 ];
@@ -102,7 +102,7 @@ export default function Footer() {
 
           {/* Contact & Address Card */}
           <div>
-            <h2 className="footer-heading">Workshop Contact</h2>
+            <h2 className="footer-heading">Company Contact</h2>
             <div className="footer-contact-card mt-5 space-y-4 rounded-lg p-5">
               <div className="flex items-start gap-3">
                 <span className="footer-icon-badge">
