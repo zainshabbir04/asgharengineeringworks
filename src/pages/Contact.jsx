@@ -9,8 +9,9 @@ export default function Contact() {
   return (
     <>
       <PageMeta
-        title="Contact"
-        description="Contact Asghar Engineering Works by phone, email, or inquiry form."
+        title="Contact Us"
+        description="Contact Asghar Engineering Works in Lahore Punjab, Pakistan by phone (0321-4233103, 0322-4880799), WhatsApp, email, or online quote form for custom CNC machining inquiries."
+        keywords="Contact Asghar Engineering Works, CNC machining quote Lahore, 0321-4233103, precision engineering Lahore Punjab Pakistan"
       />
       <PageHeader eyebrow="Contact" title="Start a product inquiry.">
         Use phone, email, or the inquiry form to discuss a product, drawing, sample, or custom engineering requirement.

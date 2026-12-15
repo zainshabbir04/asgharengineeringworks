@@ -16,8 +16,9 @@ export default function Quality() {
   return (
     <>
       <PageMeta
-        title="Quality"
-        description="Quality policy, inspection process, material checking, dimensional accuracy, finishing, and customer satisfaction."
+        title="Quality & Inspection"
+        description="Quality policy and inspection workflow at Asghar Engineering Works in Lahore, Pakistan — covering material checking, dimensional accuracy, and surface finishing."
+        keywords="CNC quality inspection Lahore, dimensional accuracy checking, precision metal finishing Pakistan, Asghar Engineering Works quality"
       />
       <PageHeader eyebrow="Quality" title="Inspection-led manufacturing presentation.">
         A straightforward quality page that explains material checks, dimensional review, finishing, and continuous

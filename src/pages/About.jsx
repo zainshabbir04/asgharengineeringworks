@@ -54,8 +54,9 @@ export default function About() {
   return (
     <>
       <PageMeta
-        title="About"
-        description={`Company profile, leadership, mission, vision, and values for ${company.name} — founded in ${company.foundedYear}.`}
+        title="About Us"
+        description={`Learn about ${company.name}, founded in ${company.foundedYear} in ${company.address}. Led by Proprietor ${company.proprietor} and Managing Director ${company.managingDirector}.`}
+        keywords={`About Asghar Engineering Works, Asghar Ali Proprietor, Muhammad Arshad Younis Managing Director, CNC workshop Lahore founded 2009`}
       />
       <PageHeader eyebrow="About Us" title="Professional engineering profile built on trust.">
         {company.name} serves industrial and engineering customers with precision-machined components, dependable

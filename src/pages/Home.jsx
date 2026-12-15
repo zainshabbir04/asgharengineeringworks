@@ -31,8 +31,9 @@ export default function Home() {
   return (
     <>
       <PageMeta
-        title="Precision Engineering Components"
-        description="Asghar Engineering Works manufactures precision machined components with quality inspection and direct inquiry support."
+        title="Precision CNC Machining & Engineering Components"
+        description="Asghar Engineering Works (Est. 2009, Lahore Punjab, Pakistan) manufactures custom CNC machined components, threaded parts, turned pins, port blocks, and industrial fittings."
+        keywords="Asghar Engineering Works, CNC machining Lahore, precision engineering components Pakistan, custom CNC parts, sample matching, turned parts"
       />
 
       <section

@@ -5,7 +5,7 @@ import PageMeta from '../components/PageMeta.jsx';
 export default function NotFound() {
   return (
     <section className="page-band blueprint-section">
-      <PageMeta title="Page Not Found" description="The requested page could not be found." />
+      <PageMeta title="Page Not Found" description="The requested page could not be found." noIndex />
       <div className="container-shell">
         <div className="layout-card max-w-2xl rounded-lg p-8">
           <p className="eyebrow">404</p>

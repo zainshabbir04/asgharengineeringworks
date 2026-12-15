@@ -2,6 +2,7 @@ import { assetPath } from '../utils/assetPath.js';
 
 export const company = {
   name: 'Asghar Engineering Works',
+  url: 'https://asgharengineeringworks.com',
   foundedYear: 2009,
   proprietor: 'Asghar Ali',
   proprietorImage: assetPath('/images/team/asghar-ali.jpeg'),

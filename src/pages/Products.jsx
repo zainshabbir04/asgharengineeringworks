@@ -61,8 +61,9 @@ export default function Products() {
   return (
     <>
       <PageMeta
-        title="Products"
-        description="Browse precision machined products from Asghar Engineering Works with clear detail pages and inquiry support."
+        title="Products Catalog"
+        description="Browse 13 precision CNC machined components from Asghar Engineering Works including threaded nuts, adapters, port blocks, lug connectors, and stepped turned pins."
+        keywords="CNC machined products Pakistan, hex threaded nut, twin bore fitting, sleeve connector, port block, stepped precision pin, Asghar Engineering Works catalog"
       />
       <PageHeader eyebrow="Products" title="Responsive catalog for precision engineering products.">
         Review the current machined component range and open a direct inquiry for any product.

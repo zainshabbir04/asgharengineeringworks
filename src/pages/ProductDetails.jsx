@@ -1,7 +1,9 @@
 import { ArrowLeft, ArrowRight, CheckCircle2, ClipboardList, FileText, Layers, PackageCheck, Ruler, Wrench } from 'lucide-react';
+import { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import PageMeta from '../components/PageMeta.jsx';
 import ScrollReveal from '../components/ScrollReveal.jsx';
+import { company } from '../data/company.js';
 import { products } from '../data/products.js';
 
 function readSpec(product, label, fallback) {
@@ -22,11 +24,47 @@ export default function ProductDetails() {
   const { id } = useParams();
   const product = products.find((item) => item.id === id);
 
+  const productCode = product ? `AEW-${product.id.replace('product-', 'P')}` : '';
+
+  const productJsonLd = useMemo(() => {
+    if (!product) return null;
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Product',
+          name: product.name,
+          sku: productCode,
+          category: product.category,
+          description: product.description,
+          image: `${company.url}/${product.image.replace(/^\/+/, '')}`,
+          brand: {
+            '@type': 'Brand',
+            name: company.name,
+          },
+          manufacturer: {
+            '@type': 'Organization',
+            name: company.name,
+            url: company.url,
+          },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${company.url}/` },
+            { '@type': 'ListItem', position: 2, name: 'Products', item: `${company.url}/products` },
+            { '@type': 'ListItem', position: 3, name: product.name, item: `${company.url}/products/${product.id}` },
+          ],
+        },
+      ],
+    };
+  }, [product, productCode]);
+
   if (!product) {
     return (
       <section className="page-band bg-white">
         <div className="container-shell">
-          <PageMeta title="Product Not Found" description="The requested product was not found." />
+          <PageMeta title="Product Not Found" description="The requested product was not found." noIndex />
           <Link className="btn-quiet" to="/products">
             <ArrowLeft size={18} aria-hidden="true" />
             Back to Products
@@ -34,10 +72,9 @@ export default function ProductDetails() {
           <h1 className="mt-8 text-4xl font-black text-slate-950">Product not found</h1>
         </div>
       </section>
-      );
+    );
   }
 
-  const productCode = `AEW-${product.id.replace('product-', 'P')}`;
   const material = readSpec(product, 'Material', 'As per requirement');
   const finish = readSpec(product, 'Finish', 'Machined metal');
   const detailRows = [
@@ -51,7 +88,14 @@ export default function ProductDetails() {
 
   return (
     <>
-      <PageMeta title={product.name} description={product.shortDescription} />
+      <PageMeta
+        title={`${product.name} (${productCode})`}
+        description={`${product.description} Category: ${product.category}. Manufactured by ${company.name} in ${company.address}.`}
+        keywords={`${product.name}, ${productCode}, ${product.category}, CNC machined parts Lahore, ${company.name}`}
+        image={product.image}
+        type="product"
+        jsonLd={productJsonLd}
+      />
       <section className="product-detail-hero blueprint-section py-10 md:py-16">
         <div className="container-shell">
           <div className="product-detail-topbar mb-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">

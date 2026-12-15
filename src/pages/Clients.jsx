@@ -17,8 +17,9 @@ export default function Clients() {
   return (
     <>
       <PageMeta
-        title="Clients"
-        description="Industries served by Asghar Engineering Works, including manufacturing, industrial, engineering, and maintenance customers."
+        title="Clients & Industries Served"
+        description="Asghar Engineering Works supplies precision machined components to industrial and automotive leaders including Sanden, Honda, Hyundai, SUPARCO, Suzuki, Darson, JW Forland, and POL."
+        keywords="Asghar Engineering Works clients, automotive component supplier Pakistan, Sanden Honda Hyundai Suzuki SUPARCO supplier Lahore"
       />
       <PageHeader eyebrow="Clients" title="Industries served with practical engineering support.">
         Asghar Engineering Works works with customers who need reliable machined components, replacement parts, and
