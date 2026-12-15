@@ -6,6 +6,7 @@ export const company = {
   phones: ['0321-4233103', '0322-4880799'],
   whatsapp: '0321-4233103',
   whatsappUrl: 'https://wa.me/923214233103',
+  address: 'Lahore Punjab, Pakistan',
 };
 
 export const navItems = [

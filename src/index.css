@@ -1023,6 +1023,69 @@ a {
   background-size: 28px 28px;
 }
 
+.site-footer {
+  background:
+    radial-gradient(circle at top right, rgba(47, 111, 211, 0.18), transparent 45%),
+    linear-gradient(180deg, #07172c 0%, #050f1e 100%);
+  border-top: 1px solid rgba(125, 211, 252, 0.16);
+}
+
+.site-footer::before {
+  background-image:
+    linear-gradient(rgba(125, 211, 252, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.site-footer-accent {
+  background: linear-gradient(90deg, transparent, var(--brand) 25%, #f0c46a 50%, var(--brand) 75%, transparent);
+  height: 3px;
+  width: 100%;
+}
+
+.footer-heading {
+  color: #f0c46a;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  position: relative;
+  text-transform: uppercase;
+}
+
+.footer-heading::after {
+  background: linear-gradient(90deg, var(--brand), transparent);
+  bottom: -8px;
+  content: "";
+  height: 2px;
+  left: 0;
+  position: absolute;
+  width: 42px;
+}
+
+.footer-contact-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.footer-icon-badge {
+  align-items: center;
+  background: rgba(47, 111, 211, 0.22);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  border-radius: 6px;
+  color: #7dd3fc;
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 34px;
+  justify-content: center;
+  width: 34px;
+}
+
 .tech-row {
   display: grid;
   gap: 12px;
