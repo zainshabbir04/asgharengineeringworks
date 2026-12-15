@@ -2,6 +2,7 @@ import { assetPath } from '../utils/assetPath.js';
 
 export const company = {
   name: 'Asghar Engineering Works',
+  foundedYear: 2009,
   proprietor: 'Asghar Ali',
   proprietorImage: assetPath('/images/team/asghar-ali.jpeg'),
   managingDirector: 'Muhammad Arshad Younis',

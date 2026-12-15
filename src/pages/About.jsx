@@ -1,4 +1,4 @@
-import { Building2, CheckCircle2, Target, Users } from 'lucide-react';
+import { Building2, Calendar, CheckCircle2, Target, Users } from 'lucide-react';
 import CTA from '../components/CTA.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import PageMeta from '../components/PageMeta.jsx';
@@ -28,7 +28,16 @@ export default function About() {
                 The business focuses on practical machining support, clear customer communication, and dependable
                 component finishing for industrial requirements.
               </SectionTitle>
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="layout-card mt-6 flex items-center gap-4 rounded-lg px-5 py-4">
+                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-blue-50 text-teal-700">
+                  <Calendar size={24} aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Founded Year</p>
+                  <p className="font-display text-2xl font-bold leading-tight text-slate-950">{company.foundedYear}</p>
+                </div>
+              </div>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <article className="layout-card overflow-hidden rounded-lg">
                   <div className="aspect-[4/5] w-full overflow-hidden border-b border-slate-200 bg-white">
                     <img
